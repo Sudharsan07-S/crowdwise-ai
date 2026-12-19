@@ -1,0 +1,27 @@
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Build Outputs
+dist/
+build/
+
+# Local Databases, Uploads & Trained Binary Artifacts
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+backend/data/
+backend/uploads/
+ml-service/models/
+
+# Logs & OS Files
+*.log
+.DS_Store
+Thumbs.db

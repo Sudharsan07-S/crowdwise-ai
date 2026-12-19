@@ -1,0 +1,45 @@
+services:
+  ml-service:
+    build: ./ml-service
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - JWT_SECRET=${JWT_SECRET:-crowdwise-change-me}
+      - CORS_ORIGIN=http://localhost:5173,http://localhost:8080,http://localhost
+      - DB_PROVIDER=${DB_PROVIDER:-sqlite}
+      - SQLITE_PATH=./data/crowdwise.sqlite
+      - ML_SERVICE_URL=http://ml-service:8000
+      - AWS_REGION=${AWS_REGION:-ap-south-1}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_DYNAMODB_TABLE_PREFIX=${AWS_DYNAMODB_TABLE_PREFIX:-crowdwise_}
+      - AWS_S3_BUCKET=${AWS_S3_BUCKET:-}
+      - AWS_SNS_TOPIC_ARN=${AWS_SNS_TOPIC_ARN:-}
+    volumes:
+      - backend_data:/app/data
+      - backend_uploads:/app/uploads
+    depends_on:
+      - ml-service
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_data:
+  backend_uploads:
