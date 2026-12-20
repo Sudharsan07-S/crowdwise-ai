@@ -20,7 +20,7 @@ function DashboardRoleRedirect() {
  */
 export function AppRouter() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/crowdwise-ai">
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
