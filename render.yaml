@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: crowdwise-ai-ml
+    runtime: python
+    rootDir: ml-service
+    plan: free
+    buildCommand: pip install -r requirements.txt && python train_model.py
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+
+  - type: web
+    name: crowdwise-ai
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PROVIDER
+        value: sqlite
+      - key: SQLITE_PATH
+        value: ./data/crowdwise.sqlite
+      - key: CORS_ORIGIN
+        value: https://sudharsan07-s.github.io,http://localhost:5173
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ML_SERVICE_URL
+        fromService:
+          type: web
+          name: crowdwise-ai-ml
+          property: url

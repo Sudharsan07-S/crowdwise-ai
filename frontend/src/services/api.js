@@ -50,10 +50,10 @@ async function request(path, options = {}) {
 }
 
 export const authApi = {
-  login: (payload) => request('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
+  login: (payload) => request('/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
   register: (payload) =>
-    request('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
-  me: () => request('/api/auth/me'),
+    request('/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
+  me: () => request('/auth/me'),
 }
 export const eventsApi = {
   list: () => request('/events'),
