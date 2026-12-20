@@ -39,7 +39,7 @@ async function request(path, options = {}) {
       headers,
     })
   } catch {
-    throw new Error('Cannot reach backend API. Ensure the Node.js server is running on port 5000.')
+    throw new Error('Cannot connect to Render backend. Check API URL and CORS settings.')
   }
 
   const data = await response.json().catch(() => ({}))
