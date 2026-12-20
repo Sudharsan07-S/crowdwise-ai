@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { ROLE_METADATA } from '../constants/roles'
 import { useAuth } from '../context/useAuth'
 import { LandingPage } from '../pages/LandingPage'
@@ -20,7 +20,7 @@ function DashboardRoleRedirect() {
  */
 export function AppRouter() {
   return (
-    <BrowserRouter basename="/crowdwise-ai">
+    <HashRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -33,6 +33,6 @@ export function AppRouter() {
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
